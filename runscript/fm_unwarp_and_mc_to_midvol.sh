@@ -130,7 +130,7 @@ elif [ "${MIDVOL_SEARCH_STRATEGY}" == "bidirectional" ]; then
 
     MIDVOL_NO_ORIG=${MIDVOL_NO}
 	for (( i = 1; i <= ${MIDVOL_SEARCH_NITS}; i++ )); do
-			MIDVOL_NO=$(( ${MIDVOL_NO_ORIG} + $(next_midvol $i) ))
+			MIDVOL_NO=$(( ${MIDVOL_NO_ORIG} + $(next_midvol $((i - 1))) ))
 			set +e
 			grep -q -w "${MIDVOL_NO}" "${OUTLIER_FILE}"
 			returncode=$?
