@@ -113,7 +113,7 @@ class qc_pdf_maker(object):
             font = 'Nimbus-Sans-Regular'
         append_cmd = ['convert', sliced, '-font', font, '-background', 'White', '-pointsize', '20',
                     'label:{}'.format(label), '+swap', '-gravity', 'North-West',
-                    '-append', page.tableau]
+                    '-append', '+repage', page.tableau]
         
         self.script.append(append_cmd)
 
